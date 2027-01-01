@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỳ Đạo — Học Cờ Vua Từ A đến Z</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & 4 EYE-CARE THEMES
+       ========================================================= */
+    :root, [data-theme="paper"] {
+      --bg-paper: #F7F4EE;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EDE8DE;
+      --ink-primary: #1C1B19;
+      --ink-secondary: #59544C;
+      --ink-muted: #8C857A;
+      --border-hair: #E0D9CC;
+      --accent: #B84A39;
+      --accent-hover: #9C3A2B;
+      --accent-soft: rgba(184, 74, 57, 0.12);
+      --sage: #466950;
+      --sage-bg: #EBF1EC;
+      --sq-light: #EFEAE0;
+      --sq-dark: #8F7C6A;
+      --sq-select: rgba(184, 74, 57, 0.34);
+      --sq-last: rgba(70, 105, 80, 0.28);
+      --coord-light: #766454;
+      --coord-dark: #F2EDE4;
+      --shadow-board: 0 14px 38px rgba(28, 27, 25, 0.06);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="matcha"] {
+      --bg-paper: #EEF3EC;
+      --bg-card: #F8FBF6;
+      --bg-subtle: #E1EAE0;
+      --ink-primary: #1D261D;
+      --ink-secondary: #485848;
+      --ink-muted: #728572;
+      --border-hair: #CFDACA;
+      --accent: #3F6B4E;
+      --accent-hover: #30543C;
+      --accent-soft: rgba(63, 107, 78, 0.14);
+      --sage: #2D5A3E;
+      --sage-bg: #DCE9DE;
+      --sq-light: #E8EFE4;
+      --sq-dark: #748E76;
+      --sq-select: rgba(180, 106, 54, 0.34);
+      --sq-last: rgba(63, 107, 78, 0.26);
+      --coord-light: #566B58;
+      --coord-dark: #EEF3EC;
+      --shadow-board: 0 14px 38px rgba(29, 38, 29, 0.07);
+    }
+
+    [data-theme="wood"] {
+      --bg-paper: #1D1815;
+      --bg-card: #27201C;
+      --bg-subtle: #322923;
+      --ink-primary: #F0E8DE;
+      --ink-secondary: #C2B6A8;
+      --ink-muted: #8E8072;
+      --border-hair: #3B312A;
+      --accent: #D27356;
+      --accent-hover: #E08265;
+      --accent-soft: rgba(210, 115, 86, 0.18);
+      --sage: #7BA687;
+      --sage-bg: rgba(123, 166, 135, 0.16);
+      --sq-light: #C8B6A0;
+      --sq-dark: #6D5441;
+      --sq-select: rgba(210, 115, 86, 0.42);
+      --sq-last: rgba(123, 166, 135, 0.32);
+      --coord-light: #594333;
+      --coord-dark: #E8DACA;
+      --shadow-board: 0 18px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="charcoal"] {
+      --bg-paper: #14171A;
+      --bg-card: #1C2025;
+      --bg-subtle: #252B31;
+      --ink-primary: #E8ECEF;
+      --ink-secondary: #ABB4BC;
+      --ink-muted: #76818C;
+      --border-hair: #2C333B;
+      --accent: #D48A5C;
+      --accent-hover: #E0986C;
+      --accent-soft: rgba(212, 138, 92, 0.18);
+      --sage: #6FA384;
+      --sage-bg: rgba(111, 163, 132, 0.16);
+      --sq-light: #B8C0C8;
+      --sq-dark: #4C5866;
+      --sq-select: rgba(212, 138, 92, 0.44);
+      --sq-last: rgba(111, 163, 132, 0.34);
+      --coord-light: #3D4752;
+      --coord-dark: #E4E9EE;
+      --shadow-board: 0 18px 44px rgba(0, 0, 0, 0.4);
+    }
+
+    /* =========================================================
+       BASE & RESET
+       ========================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 76px; /* room for docked audio bar */
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .serif { font-family: var(--font-serif); }
+    .mono { font-family: var(--font-mono); }
+
+    button, select, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Confetti Overlay Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* =========================================================
+       HEADER & NAVIGATION
+       ========================================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-paper);
+      border-bottom: 1px solid var(--border-hair);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand-title span { color: var(--accent); }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      display: none;
+    }
+
+    @media (min-width: 900px) { .brand-sub { display: inline; } }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 0.45rem 0.78rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .nav-btn.active {
+      color: var(--ink-primary);
+      background-color: var(--bg-card);
+      border-color: var(--border-hair);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* Compact stats pill */
+    .stats-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 999px;
+      padding: 0.32rem 0.72rem;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+    .stats-btn:hover { border-color: var(--accent); }
+    .stats-xp { color: var(--accent); font-weight: 600; }
+    .stats-streak { color: var(--sage); font-weight: 600; }
+
+    /* Lang switch */
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-hair);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 0.32rem 0.55rem;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--ink-primary);
+      color: var(--bg-paper);
+    }
+
+    /* Theme dots */
+    .theme-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.45rem;
+      border: 1px solid var(--border-hair);
+      border-radius: 999px;
+      background: var(--bg-card);
+    }
+    .theme-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(128,128,128,0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .theme-swatch:hover { transform: scale(1.15); }
+    .theme-swatch.active {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================
+       MAIN LAYOUT & EDITORIAL INTRO
+       ========================================================= */
+    main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+      flex: 1;
+    }
+
+    .view-section { display: none; animation: fadeIn 0.25s ease; }
+    .view-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .editorial-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-hair);
+      flex-wrap: wrap;
+    }
+
+    .editorial-intro h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .editorial-intro p {
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      max-width: 600px;
+      margin-top: 0.35rem;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-card);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .progress-bar-wrap {
+      width: 96px;
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--sage);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Lesson Strip */
+    .lesson-strip {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-hair) transparent;
+    }
+
+    .lesson-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.88rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 7px;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lesson-chip:hover { border-color: var(--ink-muted); color: var(--ink-primary); }
+    .lesson-chip.active {
+      border-color: var(--ink-primary);
+      background: var(--ink-primary);
+      color: var(--bg-paper);
+    }
+    .lesson-chip.done:not(.active) {
+      border-color: var(--sage);
+      background: var(--sage-bg);
+      color: var(--sage);
+    }
+    .chip-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.78; }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(380px, 510px) 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    /* =========================================================
+       CHESSBOARD
+       ========================================================= */
+    .board-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .board-frame {
+      width: 100%;
+      max-width: 510px;
+      aspect-ratio: 1 / 1;
+      padding: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      box-shadow: var(--shadow-board);
+      position: relative;
+    }
+
+    .chessboard {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      user-select: none;
+      position: relative;
+    }
+
+    .square {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .square.light { background-color: var(--sq-light); }
+    .square.dark { background-color: var(--sq-dark); }
+
+    .square.last-move::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--sq-last);
+      pointer-events: none;
+    }
+
+    .square.selected::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--sq-select);
+      pointer-events: none;
+    }
+
+    .square.in-check {
+      box-shadow: inset 0 0 18px 5px rgba(184, 74, 57, 0.78);
+    }
+
+    .coord-rank {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    .coord-file {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    .square.light .coord-rank, .square.light .coord-file { color: var(--coord-light); }
+    .square.dark .coord-rank, .square.dark .coord-file { color: var(--coord-dark); }
+
+    .move-dot {
+      position: absolute;
+      width: 26%;
+      height: 26%;
+      border-radius: 50%;
+      background-color: rgba(28, 27, 25, 0.28);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .square.dark .move-dot { background-color: rgba(247, 245, 240, 0.42); }
+
+    .move-ring {
+      position: absolute;
+      width: 82%;
+      height: 82%;
+      border-radius: 50%;
+      border: 3px solid rgba(28, 27, 25, 0.34);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .square.dark .move-ring { border-color: rgba(247, 245, 240, 0.5); }
+
+    .target-marker {
+      position: absolute;
+      inset: 14%;
+      border: 2px dashed var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      animation: pulseRing 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    .piece {
+      width: 82%;
+      height: 82%;
+      position: relative;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 0.14s ease;
+    }
+
+    .square:hover .piece { transform: translateY(-1px); }
+
+    /* Demo caption overlay on board */
+    .demo-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: var(--ink-primary);
+      color: var(--bg-paper);
+      padding: 0.65rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      z-index: 15;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .demo-caption.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .board-meta {
+      width: 100%;
+      max-width: 510px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      padding: 0 0.2rem;
+    }
+
+    .move-badge {
+      font-family: var(--font-mono);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      color: var(--ink-primary);
+      font-size: 0.78rem;
+    }
+
+    /* =========================================================
+       RIGHT PANEL (LESSON / BOT / SANDBOX)
+       ========================================================= */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 1.85rem;
+    }
+
+    @media (max-width: 640px) { .panel { padding: 1.25rem; } }
+
+    .panel-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .media-toolbar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .media-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.36rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: 999px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .media-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .media-btn.playing {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+    }
+
+    .lesson-body p {
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 0.85rem;
+    }
+    .lesson-body strong { color: var(--ink-primary); font-weight: 600; }
+
+    .lesson-points {
+      list-style: none;
+      margin: 0.9rem 0 1.15rem;
+      border-top: 1px solid var(--border-hair);
+    }
+    .lesson-points li {
+      padding: 0.58rem 0;
+      border-bottom: 1px solid var(--border-hair);
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+    }
+    .point-bullet {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.76rem;
+      margin-top: 0.18rem;
+      flex-shrink: 0;
+    }
+
+    .challenge-box {
+      margin-top: 1.1rem;
+      padding: 1rem 1.15rem;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+    }
+    .challenge-box.success {
+      background: var(--sage-bg);
+      border-color: var(--sage);
+      border-left-color: var(--sage);
+    }
+    .challenge-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    .challenge-box.success .challenge-label { color: var(--sage); }
+    .challenge-text { font-size: 0.92rem; font-weight: 500; }
+    .hint-box {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-hair);
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      display: none;
+    }
+    .hint-box.visible { display: block; }
+
+    .panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.35rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-hair);
+    }
+
+    .btn {
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 0.55rem 1.05rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+    }
+    .btn:hover { background: var(--bg-subtle); }
+    .btn-primary {
+      background: var(--ink-primary);
+      color: var(--bg-paper);
+      border-color: var(--ink-primary);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    /* History table & status banner */
+    .history-wrap {
+      margin-top: 0.9rem;
+      max-height: 270px;
+      overflow-y: auto;
+      border: 1px solid var(--border-hair);
+      border-radius: 6px;
+      background: var(--bg-paper);
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .history-table th, .history-table td {
+      padding: 0.48rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hair);
+    }
+    .history-table th {
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      position: sticky;
+      top: 0;
+    }
+
+    .status-banner {
+      padding: 0.7rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+      display: none;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.check {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .status-banner.mate {
+      background: var(--sage-bg);
+      border: 1px solid var(--sage);
+      color: var(--sage);
+    }
+
+    /* Bot difficulty pills */
+    .diff-group {
+      display: inline-flex;
+      border: 1px solid var(--border-hair);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-paper);
+      margin-bottom: 0.85rem;
+    }
+    .diff-btn {
+      background: transparent;
+      border: none;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .diff-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .turn-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.35rem 0.82rem;
+      border: 1px solid var(--border-hair);
+      border-radius: 999px;
+      background: var(--bg-card);
+    }
+    .turn-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-primary);
+    }
+    .turn-dot.w { background: #FFFFFF; }
+    .turn-dot.b { background: #1C1B19; }
+
+    /* =========================================================
+       GLOSSARY GRID
+       ========================================================= */
+    .glossary-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 1.75rem 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-hair);
+    }
+    .glossary-section-title:first-of-type { margin-top: 0.25rem; }
+
+    .piece-values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 0.9rem;
+    }
+    .value-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .value-card-top { display: flex; justify-content: space-between; align-items: center; }
+    .value-card svg { width: 38px; height: 38px; }
+    .value-score { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .value-name { font-weight: 600; font-size: 0.95rem; }
+    .value-desc { font-size: 0.82rem; color: var(--ink-secondary); }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.9rem;
+    }
+    .term-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+    .term-en { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .term-vi { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; margin: 0.15rem 0 0.45rem; }
+    .term-desc { font-size: 0.88rem; color: var(--ink-secondary); }
+
+    /* =========================================================
+       BADGES MODAL
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 14, 12, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 1.75rem;
+      max-height: 86vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .badge-item {
+      border: 1px solid var(--border-hair);
+      background: var(--bg-paper);
+      border-radius: 8px;
+      padding: 0.9rem;
+      text-align: center;
+      opacity: 0.48;
+      transition: all 0.2s ease;
+    }
+    .badge-item.unlocked {
+      opacity: 1;
+      border-color: var(--sage);
+      background: var(--sage-bg);
+    }
+    .badge-icon {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 0.45rem;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .badge-item.unlocked .badge-icon { color: var(--sage); }
+    .badge-name { font-size: 0.85rem; font-weight: 600; }
+    .badge-desc { font-size: 0.72rem; color: var(--ink-secondary); margin-top: 0.2rem; }
+
+    /* =========================================================
+       DOCKED AMBIENT LO-FI AUDIO BAR
+       ========================================================= */
+    .audio-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-hair);
+      padding: 0.55rem 1.25rem;
+    }
+
+    .audio-dock-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .audio-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .audio-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-primary);
+      background: var(--ink-primary);
+      color: var(--bg-paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .audio-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .audio-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .audio-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .track-select {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+      border-radius: 6px;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .vol-slider {
+      width: 84px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="switchView('learn')">
+        <div class="brand-title">Kỳ Đạo<span>.</span></div>
+        <span class="brand-sub" data-i18n="brandSub">Học Cờ Vua Từ A đến Z</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="learn" onclick="switchView('learn')" data-i18n="navLearn">Lộ trình A-Z</button>
+        <button class="nav-btn" data-view="bot" onclick="switchView('bot')" data-i18n="navBot">Đánh với Bot</button>
+        <button class="nav-btn" data-view="sandbox" onclick="switchView('sandbox')" data-i18n="navSandbox">Chơi tự do</button>
+        <button class="nav-btn" data-view="glossary" onclick="switchView('glossary')" data-i18n="navGlossary">Từ điển</button>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="stats-btn" onclick="openBadgesModal()" title="XP & Huy hiệu">
+          <span class="stats-xp" id="hdr-xp">0 XP</span>
+          <span style="opacity:0.3;">|</span>
+          <span class="stats-streak" id="hdr-streak">1d</span>
+        </button>
+
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="vi" onclick="setLanguage('vi')">VI</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <div class="theme-picker" role="group" aria-label="Color Theme">
+          <button class="theme-swatch active" data-theme-opt="paper" onclick="setTheme('paper')" style="background:#F7F4EE;" title="Warm Paper"></button>
+          <button class="theme-swatch" data-theme-opt="matcha" onclick="setTheme('matcha')" style="background:#DDE9DC;" title="Matcha Tea"></button>
+          <button class="theme-swatch" data-theme-opt="wood" onclick="setTheme('wood')" style="background:#4A3A2E;" title="Night Wood"></button>
+          <button class="theme-swatch" data-theme-opt="charcoal" onclick="setTheme('charcoal')" style="background:#1C2025;" title="Charcoal"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: LEARN A-Z -->
+    <section id="view-learn" class="view-section active">
+      <div class="editorial-intro">
+        <div>
+          <h1 data-i18n="learnHeading">Nhập môn cờ vua, chậm rãi và rõ ràng.</h1>
+          <p data-i18n="learnSub">10 bài học tương tác kèm giọng đọc, hoạt ảnh mẫu và thử thách thực hành ngay trên bàn cờ.</p>
+        </div>
+        <div class="progress-pill">
+          <span id="progress-text" class="mono">0/10</span>
+          <div class="progress-bar-wrap"><div id="progress-fill" class="progress-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="lesson-strip" class="lesson-strip" role="tablist"></div>
+
+      <div class="workspace">
+        <div class="board-column">
+          <div class="board-frame">
+            <div id="learn-board" class="chessboard"></div>
+            <div id="demo-caption" class="demo-caption"></div>
+          </div>
+          <div class="board-meta">
+            <span><span data-i18n="lastMove">Nước vừa đi</span>: <strong id="learn-last-move" class="move-badge">—</strong></span>
+            <span id="learn-status-note"></span>
+          </div>
+        </div>
+
+        <article class="panel">
+          <div class="panel-header-row">
+            <div class="kicker" id="lesson-kicker">BÀI 01 / 10</div>
+            <div class="media-toolbar">
+              <button class="media-btn" id="btn-audio" onclick="toggleReadAloud()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                <span data-i18n="btnAudio">Nghe giảng</span>
+              </button>
+              <button class="media-btn" id="btn-demo" onclick="playLessonDemo()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span data-i18n="btnDemo">Xem mẫu</span>
+              </button>
+            </div>
+          </div>
+
+          <h2 class="panel-title" id="lesson-title"></h2>
+          <div class="lesson-body" id="lesson-body"></div>
+          <ul class="lesson-points" id="lesson-points"></ul>
+
+          <div class="challenge-box" id="challenge-box">
+            <div class="challenge-label" id="challenge-label"></div>
+            <div class="challenge-text" id="challenge-text"></div>
+            <div class="hint-box" id="hint-box"></div>
+          </div>
+
+          <div class="panel-actions">
+            <button class="btn" onclick="resetCurrentLesson()" data-i18n="btnReset">Đặt lại</button>
+            <button class="btn" onclick="toggleHint()" data-i18n="btnHint">Gợi ý</button>
+            <button class="btn btn-primary" id="next-lesson-btn" onclick="goNextLesson()"></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PLAY VS BOT -->
+    <section id="view-bot" class="view-section">
+      <div class="editorial-intro">
+        <div>
+          <h1 data-i18n="botHeading">Thử sức với Bot.</h1>
+          <p data-i18n="botSub">Bạn cầm quân Trắng đi trước. Chọn cấp độ phù hợp để rèn luyện kỹ năng thực chiến.</p>
+        </div>
+        <div class="turn-indicator">
+          <span id="bot-turn-dot" class="turn-dot w"></span>
+          <span id="bot-turn-text"></span>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="board-column">
+          <div class="board-frame">
+            <div id="bot-board" class="chessboard"></div>
+          </div>
+          <div class="board-meta">
+            <span><span data-i18n="lastMove">Nước vừa đi</span>: <strong id="bot-last-move" class="move-badge">—</strong></span>
+            <span id="bot-think-status"></span>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="kicker" data-i18n="botLevelLabel">Cấp độ Bot</div>
+          <h2 class="panel-title" style="font-size:1.45rem; margin-bottom:0.65rem;" data-i18n="botPanelTitle">Phòng tập đấu</h2>
+
+          <div class="diff-group" role="group">
+            <button class="diff-btn active" data-diff="1" onclick="setBotDifficulty(1)" data-i18n="diff1">Tập sự</button>
+            <button class="diff-btn" data-diff="2" onclick="setBotDifficulty(2)" data-i18n="diff2">Câu lạc bộ</button>
+            <button class="diff-btn" data-diff="3" onclick="setBotDifficulty(3)" data-i18n="diff3">Thách đấu</button>
+          </div>
+
+          <div id="bot-banner" class="status-banner"></div>
+
+          <div class="history-wrap">
+            <table class="history-table">
+              <thead>
+                <tr><th style="width:46px;">#</th><th data-i18n="colWhite">Trắng</th><th data-i18n="colBlack">Đen</th></tr>
+              </thead>
+              <tbody id="bot-history-body"></tbody>
+            </table>
+          </div>
+
+          <div class="panel-actions">
+            <button class="btn" onclick="undoBot()" data-i18n="btnUndo">Đi lại</button>
+            <button class="btn btn-primary" onclick="resetBot()" data-i18n="btnNewGame">Ván mới</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FREE PLAY -->
+    <section id="view-sandbox" class="view-section">
+      <div class="editorial-intro">
+        <div>
+          <h1 data-i18n="sandboxHeading">Chơi tự do 2 người.</h1>
+          <p data-i18n="sandboxSub">Hai người luân phiên trên cùng một màn hình với đầy đủ luật cờ vua và biên bản đại số.</p>
+        </div>
+        <div class="turn-indicator">
+          <span id="sandbox-turn-dot" class="turn-dot w"></span>
+          <span id="sandbox-turn-text"></span>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="board-column">
+          <div class="board-frame">
+            <div id="sandbox-board" class="chessboard"></div>
+          </div>
+          <div class="board-meta">
+            <span><span data-i18n="lastMove">Nước vừa đi</span>: <strong id="sandbox-last-move" class="move-badge">—</strong></span>
+            <span data-i18n="autoQueenNote">Tự động phong Hậu ở hàng cuối</span>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="kicker" data-i18n="notationLabel">Biên bản ván cờ</div>
+          <h2 class="panel-title" style="font-size:1.45rem;" data-i18n="historyTitle">Lịch sử nước đi</h2>
+          <div id="sandbox-banner" class="status-banner"></div>
+          <div class="history-wrap">
+            <table class="history-table">
+              <thead>
+                <tr><th style="width:46px;">#</th><th data-i18n="colWhite">Trắng</th><th data-i18n="colBlack">Đen</th></tr>
+              </thead>
+              <tbody id="sandbox-history-body"></tbody>
+            </table>
+          </div>
+          <div class="panel-actions">
+            <button class="btn" onclick="undoSandbox()" data-i18n="btnUndo">Đi lại</button>
+            <button class="btn btn-primary" onclick="resetSandbox()" data-i18n="btnNewGame">Ván mới</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: GLOSSARY -->
+    <section id="view-glossary" class="view-section">
+      <div class="editorial-intro">
+        <div>
+          <h1 data-i18n="glossHeading">Từ điển nhanh.</h1>
+          <p data-i18n="glossSub">Giá trị tương đối của các quân cờ và những thuật ngữ cốt lõi cần nắm vững.</p>
+        </div>
+      </div>
+
+      <h2 class="glossary-section-title" data-i18n="glossValuesTitle">Giá trị quân cờ</h2>
+      <div class="piece-values-grid" id="piece-values-grid"></div>
+
+      <h2 class="glossary-section-title" data-i18n="glossTermsTitle">Thuật ngữ cần biết</h2>
+      <div class="terms-grid" id="terms-grid"></div>
+    </section>
+  </main>
+
+  <!-- BADGES MODAL -->
+  <div id="badges-modal" class="modal-backdrop" onclick="if(event.target===this) closeBadgesModal()">
+    <div class="modal-card">
+      <div class="panel-header-row">
+        <div>
+          <div class="kicker" data-i18n="badgesKicker">Thành tựu &amp; Động lực</div>
+          <h2 class="panel-title" style="margin-bottom:0.2rem;" data-i18n="badgesTitle">Huy hiệu của bạn</h2>
+        </div>
+        <button class="btn" onclick="closeBadgesModal()" data-i18n="btnClose">Đóng</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--ink-secondary); margin-top:0.3rem;" id="badges-summary"></p>
+      <div class="badges-grid" id="badges-grid"></div>
+    </div>
+  </div>
+
+  <!-- DOCKED AMBIENT MUSIC PLAYER -->
+  <div class="audio-dock">
+    <div class="audio-dock-inner">
+      <div class="audio-left">
+        <button class="audio-play-btn" id="music-toggle-btn" onclick="toggleMusic()" aria-label="Play or pause ambient music">
+          <svg id="music-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <div>
+          <div class="audio-label" id="music-track-name">Ambient Lo-fi</div>
+          <div class="audio-sub" id="music-status" data-i18n="musicPaused">Đã tạm dừng (Web Audio)</div>
+        </div>
+      </div>
+      <div class="audio-right">
+        <select class="track-select" id="track-select" onchange="changeTrack(this.value)">
+          <option value="0">Rainy Study</option>
+          <option value="1">Warm Vinyl</option>
+          <option value="2">Midnight Library</option>
+        </select>
+        <input type="range" class="vol-slider" id="vol-slider" min="0" max="100" value="45" oninput="setMusicVolume(this.value)" aria-label="Volume" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. SVG CHESS PIECES
+       ========================================================= */
+    const PIECE_SVGS = {
+      wK: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF" stroke="#1C1B19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" fill="none"/></g></svg>`,
+      wQ: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF" stroke="#1C1B19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2"/><circle cx="14" cy="9" r="2"/><circle cx="22.5" cy="8" r="2"/><circle cx="31" cy="9" r="2"/><circle cx="39" cy="12" r="2"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12z" stroke-linecap="butt"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none"/></g></svg>`,
+      wR: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF" stroke="#1C1B19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" stroke-linecap="butt"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/><path d="M11 14h23" fill="none" stroke-linejoin="miter"/></g></svg>`,
+      wB: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#1C1B19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g fill="#FFFFFF" stroke-linecap="butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><path d="M25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke-linejoin="miter"/></g></svg>`,
+      wN: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#1C1B19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#FFFFFF"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#FFFFFF"/><path d="M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0z" fill="#1C1B19"/><path d="M14.933 15.75a.5 1.5 30 1 1-.866-.5.5 1.5 30 1 1 .866.5z" fill="#1C1B19"/></g></svg>`,
+      wP: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#FFFFFF" stroke="#1C1B19" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      bK: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="#23221F" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" fill="none" stroke="#1C1B19" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" fill="none" stroke="#F7F5F0" stroke-width="1.2"/></g></svg>`,
+      bQ: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="#23221F" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2"/><circle cx="14" cy="9" r="2"/><circle cx="22.5" cy="8" r="2"/><circle cx="31" cy="9" r="2"/><circle cx="39" cy="12" r="2"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12z" stroke-linecap="butt"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt"/><path d="M11 38.5a35 35 1 0 0 23 0M11 29a35 35 1 0 1 23 0m-21.5 2.5h20m-21 3a35 35 1 0 0 22 0" fill="none" stroke="#F7F5F0" stroke-width="1.1"/></g></svg>`,
+      bR: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="#23221F" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z" stroke-linecap="butt"/><path d="M14 29.5v-13h17v13H14z" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z" stroke-linecap="butt"/><path d="M12 35.5h21m-20-4h19m-18-2h17m-17-13h17M11 14h23" fill="none" stroke="#F7F5F0" stroke-width="1.1" stroke-linejoin="miter"/></g></svg>`,
+      bB: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#23221F" stroke-linecap="butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><path d="M25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="#F7F5F0" stroke-width="1.2" stroke-linejoin="miter"/></g></svg>`,
+      bN: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#23221F"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#23221F"/><path d="M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0z" fill="#F7F5F0" stroke="#F7F5F0"/><path d="M14.933 15.75a.5 1.5 30 1 1-.866-.5.5 1.5 30 1 1 .866.5z" fill="#F7F5F0" stroke="#F7F5F0"/><path d="M24.55 10.4l-.45 1.45.5.15c3.15 1 5.65 2.49 7.9 6.75S35.75 29.06 35.25 39l-.05.5h2.25l.05-.5c.5-10.06-.88-16.85-3.25-21.34-2.37-4.49-5.79-6.64-9.19-7.16l-.51-.1z" fill="#F7F5F0" stroke="none"/></g></svg>`,
+      bP: `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#23221F" stroke="#1C1B19" stroke-width="1.5" stroke-linecap="round"/></svg>`
+    };
+
+    const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+
+    /* =========================================================
+       2. TRANSLATIONS (VI / EN)
+       ========================================================= */
+    const UI_TEXT = {
+      vi: {
+        brandSub: 'Học Cờ Vua Từ A đến Z',
+        navLearn: 'Lộ trình A-Z',
+        navBot: 'Đánh với Bot',
+        navSandbox: 'Chơi tự do',
+        navGlossary: 'Từ điển',
+        learnHeading: 'Nhập môn cờ vua, chậm rãi và rõ ràng.',
+        learnSub: '10 bài học tương tác kèm giọng đọc, hoạt ảnh mẫu và thử thách thực hành ngay trên bàn cờ.',
+        lastMove: 'Nước vừa đi',
+        btnAudio: 'Nghe giảng',
+        btnAudioStop: 'Dừng đọc',
+        btnDemo: 'Xem mẫu',
+        btnReset: 'Đặt lại',
+        btnHint: 'Gợi ý',
+        btnNext: 'Bài tiếp theo',
+        btnToBot: 'Thử sức với Bot',
+        btnUndo: 'Đi lại',
+        btnNewGame: 'Ván mới',
+        btnClose: 'Đóng',
+        challengeLabel: 'Thử thách nhỏ',
+        challengeDone: 'Chính xác — Đã hoàn thành (+50 XP)',
+        botHeading: 'Thử sức với Bot.',
+        botSub: 'Bạn cầm quân Trắng đi trước. Chọn cấp độ phù hợp để rèn luyện kỹ năng thực chiến.',
+        botLevelLabel: 'Cấp độ Bot',
+        botPanelTitle: 'Phòng tập đấu',
+        diff1: 'Tập sự',
+        diff2: 'Câu lạc bộ',
+        diff3: 'Thách đấu',
+        botThinking: 'Bot đang suy nghĩ...',
+        sandboxHeading: 'Chơi tự do 2 người.',
+        sandboxSub: 'Hai người luân phiên trên cùng một màn hình với đầy đủ luật cờ vua và biên bản đại số.',
+        autoQueenNote: 'Tự động phong Hậu ở hàng cuối',
+        notationLabel: 'Biên bản ván cờ',
+        historyTitle: 'Lịch sử nước đi',
+        colWhite: 'Trắng',
+        colBlack: 'Đen',
+        turnWhite: 'Lượt quân Trắng',
+        turnBlack: 'Lượt quân Đen',
+        noMoves: 'Chưa có nước đi nào.',
+        glossHeading: 'Từ điển nhanh.',
+        glossSub: 'Giá trị tương đối của các quân cờ và những thuật ngữ cốt lõi cần nắm vững.',
+        glossValuesTitle: 'Giá trị quân cờ',
+        glossTermsTitle: 'Thuật ngữ cần biết',
+        badgesKicker: 'Thành tựu & Động lực',
+        badgesTitle: 'Huy hiệu của bạn',
+        musicPaused: 'Đã tạm dừng (Web Audio)',
+        musicPlaying: 'Đang phát (Web Audio)',
+        checkMsg: 'Đang bị Chiếu!',
+        mateWinW: 'Chiếu hết! Quân Trắng chiến thắng.',
+        mateWinB: 'Chiếu hết! Quân Đen chiến thắng.',
+        stalemateMsg: 'Hòa cờ (Stalemate).'
+      },
+      en: {
+        brandSub: 'Learn Chess from A to Z',
+        navLearn: 'Curriculum',
+        navBot: 'Play vs Bot',
+        navSandbox: 'Free Play',
+        navGlossary: 'Dictionary',
+        learnHeading: 'Learn chess, calmly and clearly.',
+        learnSub: '10 interactive lessons with read-aloud audio, animated demos, and hands-on challenges.',
+        lastMove: 'Last move',
+        btnAudio: 'Listen',
+        btnAudioStop: 'Stop',
+        btnDemo: 'Watch demo',
+        btnReset: 'Reset',
+        btnHint: 'Hint',
+        btnNext: 'Next lesson',
+        btnToBot: 'Challenge Bot',
+        btnUndo: 'Undo',
+        btnNewGame: 'New game',
+        btnClose: 'Close',
+        challengeLabel: 'Mini Challenge',
+        challengeDone: 'Correct — Completed (+50 XP)',
+        botHeading: 'Play against the Bot.',
+        botSub: 'You play White and move first. Pick a difficulty level to practice real games.',
+        botLevelLabel: 'Bot Difficulty',
+        botPanelTitle: 'Training Match',
+        diff1: 'Apprentice',
+        diff2: 'Club',
+        diff3: 'Challenger',
+        botThinking: 'Bot is thinking...',
+        sandboxHeading: '2-Player Free Play.',
+        sandboxSub: 'Local pass-and-play board with complete legal moves and algebraic notation.',
+        autoQueenNote: 'Auto-promotes to Queen on last rank',
+        notationLabel: 'Game Notation',
+        historyTitle: 'Move History',
+        colWhite: 'White',
+        colBlack: 'Black',
+        turnWhite: 'White to move',
+        turnBlack: 'Black to move',
+        noMoves: 'No moves yet.',
+        glossHeading: 'Quick Dictionary.',
+        glossSub: 'Relative piece values and essential chess terms to know.',
+        glossValuesTitle: 'Piece Values',
+        glossTermsTitle: 'Key Terms',
+        badgesKicker: 'Achievements',
+        badgesTitle: 'Your Badges',
+        musicPaused: 'Paused (Web Audio)',
+        musicPlaying: 'Playing (Web Audio)',
+        checkMsg: 'Check!',
+        mateWinW: 'Checkmate! White wins.',
+        mateWinB: 'Checkmate! Black wins.',
+        stalemateMsg: 'Draw by Stalemate.'
+      }
+    };
+
+    /* =========================================================
+       3. CHESS ENGINE (Pure JS, full rules + castling + en passant)
+       ========================================================= */
+    const PIECE_VAL = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+
+    function sqToRC(sq) { return [8 - parseInt(sq[1], 10), FILES.indexOf(sq[0])]; }
+    function rcToSq(r, c) { return FILES[c] + (8 - r); }
+    function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+    function emptyBoard() { return Array.from({ length: 8 }, () => Array(8).fill(null)); }
+    function cloneBoard(b) { return b.map(r => r.slice()); }
+    function boardFromMap(map) {
+      const b = emptyBoard();
+      for (const [sq, p] of Object.entries(map)) {
+        const [r, c] = sqToRC(sq);
+        b[r][c] = p;
+      }
+      return b;
+    }
+    function createInitialBoard() {
+      const b = emptyBoard();
+      const back = ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'];
+      for (let c = 0; c < 8; c++) {
+        b[0][c] = 'b' + back[c];
+        b[1][c] = 'bP';
+        b[6][c] = 'wP';
+        b[7][c] = 'w' + back[c];
+      }
+      return b;
+    }
+
+    function findKing(board, color) {
+      const t = color + 'K';
+      for (let r = 0; r < 8; r++)
+        for (let c = 0; c < 8; c++)
+          if (board[r][c] === t) return [r, c];
+      return null;
+    }
+
+    function isSquareAttacked(board, tr, tc, byColor) {
+      const pDir = byColor === 'w' ? 1 : -1;
+      for (const dc of [-1, 1]) {
+        const pr = tr + pDir, pc = tc + dc;
+        if (inBounds(pr, pc) && board[pr][pc] === byColor + 'P') return true;
+      }
+      const kJumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+      for (const [dr, dc] of kJumps) {
+        const nr = tr + dr, nc = tc + dc;
+        if (inBounds(nr, nc) && board[nr][nc] === byColor + 'N') return true;
+      }
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          const nr = tr + dr, nc = tc + dc;
+          if (inBounds(nr, nc) && board[nr][nc] === byColor + 'K') return true;
+        }
+      }
+      const ortho = [[-1,0],[1,0],[0,-1],[0,1]];
+      for (const [dr, dc] of ortho) {
+        let nr = tr + dr, nc = tc + dc;
+        while (inBounds(nr, nc)) {
+          const p = board[nr][nc];
+          if (p) { if (p[0] === byColor && (p[1] === 'R' || p[1] === 'Q')) return true; break; }
+          nr += dr; nc += dc;
+        }
+      }
+      const diag = [[-1,-1],[-1,1],[1,-1],[1,1]];
+      for (const [dr, dc] of diag) {
+        let nr = tr + dr, nc = tc + dc;
+        while (inBounds(nr, nc)) {
+          const p = board[nr][nc];
+          if (p) { if (p[0] === byColor && (p[1] === 'B' || p[1] === 'Q')) return true; break; }
+          nr += dr; nc += dc;
+        }
+      }
+      return false;
+    }
+
+    function isInCheck(board, color) {
+      const kp = findKing(board, color);
+      if (!kp) return false;
+      return isSquareAttacked(board, kp[0], kp[1], color === 'w' ? 'b' : 'w');
+    }
+
+    function generatePseudoMoves(board, r, c, state = {}) {
+      const p = board[r][c];
+      if (!p) return [];
+      const color = p[0], type = p[1], opp = color === 'w' ? 'b' : 'w';
+      const moves = [];
+      const push = (nr, nc, extra = {}) => {
+        if (!inBounds(nr, nc)) return false;
+        const t = board[nr][nc];
+        if (!t) { moves.push({ fromR: r, fromC: c, toR: nr, toC: nc, ...extra }); return true; }
+        if (t[0] === opp) { moves.push({ fromR: r, fromC: c, toR: nr, toC: nc, capture: true, ...extra }); return false; }
+        return false;
+      };
+      if (type === 'P') {
+        const dir = color === 'w' ? -1 : 1, start = color === 'w' ? 6 : 1;
+        if (inBounds(r + dir, c) && !board[r + dir][c]) {
+          moves.push({ fromR: r, fromC: c, toR: r + dir, toC: c });
+          if (r === start && !board[r + 2 * dir][c])
+            moves.push({ fromR: r, fromC: c, toR: r + 2 * dir, toC: c, doublePawn: true });
+        }
+        for (const dc of [-1, 1]) {
+          const nr = r + dir, nc = c + dc;
+          if (!inBounds(nr, nc)) continue;
+          const t = board[nr][nc];
+          if (t && t[0] === opp) moves.push({ fromR: r, fromC: c, toR: nr, toC: nc, capture: true });
+          if (state.enPassant && state.enPassant === rcToSq(nr, nc))
+            moves.push({ fromR: r, fromC: c, toR: nr, toC: nc, capture: true, enPassant: true });
+        }
+      } else if (type === 'N') {
+        [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => push(r + dr, c + dc));
+      } else if (type === 'B' || type === 'R' || type === 'Q') {
+        const dirs = [];
+        if (type === 'B' || type === 'Q') dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+        if (type === 'R' || type === 'Q') dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+        for (const [dr, dc] of dirs) { let nr = r + dr, nc = c + dc; while (push(nr, nc)) { nr += dr; nc += dc; } }
+      } else if (type === 'K') {
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr || dc) push(r + dr, c + dc);
+        const rights = state.castling || {};
+        if (color === 'w' && r === 7 && c === 4 && !isInCheck(board, 'w')) {
+          if (rights.wK && !board[7][5] && !board[7][6] && board[7][7] === 'wR' && !isSquareAttacked(board, 7, 5, 'b') && !isSquareAttacked(board, 7, 6, 'b'))
+            moves.push({ fromR: 7, fromC: 4, toR: 7, toC: 6, castle: 'K' });
+          if (rights.wQ && !board[7][3] && !board[7][2] && !board[7][1] && board[7][0] === 'wR' && !isSquareAttacked(board, 7, 3, 'b') && !isSquareAttacked(board, 7, 2, 'b'))
+            moves.push({ fromR: 7, fromC: 4, toR: 7, toC: 2, castle: 'Q' });
+        }
+        if (color === 'b' && r === 0 && c === 4 && !isInCheck(board, 'b')) {
+          if (rights.bK && !board[0][5] && !board[0][6] && board[0][7] === 'bR' && !isSquareAttacked(board, 0, 5, 'w') && !isSquareAttacked(board, 0, 6, 'w'))
+            moves.push({ fromR: 0, fromC: 4, toR: 0, toC: 6, castle: 'K' });
+          if (rights.bQ && !board[0][3] && !board[0][2] && !board[0][1] && board[0][0] === 'bR' && !isSquareAttacked(board, 0, 3, 'w') && !isSquareAttacked(board, 0, 2, 'w'))
+            moves.push({ fromR: 0, fromC: 4, toR: 0, toC: 2, castle: 'Q' });
+        }
+      }
+      return moves;
+    }
+
+    function applyMove(board, m) {
+      const nb = cloneBoard(board);
+      const p = nb[m.fromR][m.fromC];
+      nb[m.fromR][m.fromC] = null;
+      if (m.enPassant) nb[m.fromR][m.toC] = null;
+      nb[m.toR][m.toC] = p;
+      if (p === 'wP' && m.toR === 0) nb[m.toR][m.toC] = 'wQ';
+      if (p === 'bP' && m.toR === 7) nb[m.toR][m.toC] = 'bQ';
+      if (m.castle === 'K') { nb[m.toR][5] = nb[m.toR][7]; nb[m.toR][7] = null; }
+      else if (m.castle === 'Q') { nb[m.toR][3] = nb[m.toR][0]; nb[m.toR][0] = null; }
+      return nb;
+    }
+
+    function getLegalMoves(board, r, c, state = {}, safe = true) {
+      const p = board[r][c];
+      if (!p) return [];
+      const pseudo = generatePseudoMoves(board, r, c, state);
+      if (!safe || !findKing(board, p[0])) return pseudo;
+      return pseudo.filter(m => !isInCheck(applyMove(board, m), p[0]));
+    }
+
+    function getAllLegalMoves(board, color, state = {}) {
+      const list = [];
+      for (let r = 0; r < 8; r++)
+        for (let c = 0; c < 8; c++)
+          if (board[r][c] && board[r][c][0] === color)
+            list.push(...getLegalMoves(board, r, c, state, true));
+      return list;
+    }
+
+    function toAlgebraic(bBefore, bAfter, m) {
+      const p = bBefore[m.fromR][m.fromC];
+      const opp = p[0] === 'w' ? 'b' : 'w';
+      let san = '';
+      if (m.castle === 'K') san = 'O-O';
+      else if (m.castle === 'Q') san = 'O-O-O';
+      else {
+        const dest = rcToSq(m.toR, m.toC);
+        const cap = m.capture || !!bBefore[m.toR][m.toC];
+        if (p[1] === 'P') san = cap ? FILES[m.fromC] + 'x' + dest : dest;
+        else san = p[1] + (cap ? 'x' : '') + dest;
+      }
+      if (isInCheck(bAfter, opp)) san += getAllLegalMoves(bAfter, opp, {}).length ? '+' : '#';
+      return san;
+    }
+
+    /* Bot AI Evaluation & Minimax */
+    function evaluateBoard(board) {
+      let score = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = board[r][c];
+          if (!p) continue;
+          const centerBonus = (3.5 - Math.abs(r - 3.5)) + (3.5 - Math.abs(c - 3.5));
+          const val = PIECE_VAL[p[1]] + (p[1] === 'P' || p[1] === 'N' ? centerBonus * 6 : centerBonus * 2);
+          score += p[0] === 'b' ? val : -val;
+        }
+      }
+      return score;
+    }
+
+    function minimax(board, depth, alpha, beta, maximizing) {
+      const color = maximizing ? 'b' : 'w';
+      const moves = getAllLegalMoves(board, color, {});
+      if (depth === 0 || moves.length === 0) {
+        if (moves.length === 0 && isInCheck(board, color)) return maximizing ? -99999 : 99999;
+        return evaluateBoard(board);
+      }
+      if (maximizing) {
+        let best = -Infinity;
+        for (const m of moves) {
+          const v = minimax(applyMove(board, m), depth - 1, alpha, beta, false);
+          best = Math.max(best, v);
+          alpha = Math.max(alpha, v);
+          if (beta <= alpha) break;
+        }
+        return best;
+      } else {
+        let best = Infinity;
+        for (const m of moves) {
+          const v = minimax(applyMove(board, m), depth - 1, alpha, beta, true);
+          best = Math.min(best, v);
+          beta = Math.min(beta, v);
+          if (beta <= alpha) break;
+        }
+        return best;
+      }
+    }
+
+    function chooseBotMove(state, diff) {
+      const moves = getAllLegalMoves(state.board, 'b', { castling: state.castling, enPassant: state.enPassant });
+      if (!moves.length) return null;
+      if (diff === 1) {
+        // Apprentice: prefer captures slightly, else random
+        const caps = moves.filter(m => m.capture);
+        if (caps.length && Math.random() < 0.65) return caps[Math.floor(Math.random() * caps.length)];
+        return moves[Math.floor(Math.random() * moves.length)];
+      }
+      if (diff === 2) {
+        // Club: 1-ply material + position
+        let bestScore = -Infinity, best = moves[0];
+        for (const m of moves) {
+          const sc = evaluateBoard(applyMove(state.board, m)) + (Math.random() * 14 - 7);
+          if (sc > bestScore) { bestScore = sc; best = m; }
+        }
+        return best;
+      }
+      // Challenger: 2-ply minimax
+      let bestScore = -Infinity, best = moves[0];
+      for (const m of moves) {
+        const sc = minimax(applyMove(state.board, m), 1, -Infinity, Infinity, false) + (Math.random() * 6 - 3);
+        if (sc > bestScore) { bestScore = sc; best = m; }
+      }
+      return best;
+    }
+
+    /* =========================================================
+       4. BILINGUAL 10-LESSON CURRICULUM + DEMO ANIMATIONS
+       ========================================================= */
+    const LESSONS = [
+      {
+        id: 'l1',
+        short: { vi: 'Bàn cờ', en: 'Board Setup' },
+        title: { vi: 'Bàn cờ & Cách đặt đúng', en: 'Board Setup & Orientation' },
+        body: {
+          vi: '<p>Bàn cờ gồm <strong>64 ô vuông</strong> sáng tối xen kẽ. Quy tắc quan trọng nhất khi bắt đầu là luôn để <strong>ô góc dưới bên phải là ô sáng (h1)</strong>.</p>',
+          en: '<p>A chessboard has <strong>64 alternating light and dark squares</strong>. Always set up the board so the <strong>bottom-right corner is a light square (h1)</strong>.</p>'
+        },
+        points: {
+          vi: ['Cột dọc đánh chữ a–h từ trái sang phải.', 'Hàng ngang đánh số 1–8 từ dưới lên trên.', 'Mỗi bên xếp 8 quân nặng ở hàng 1 (Trắng) và hàng 8 (Đen).'],
+          en: ['Files are labeled a–h left to right.', 'Ranks are numbered 1–8 bottom to top.', 'White sets up on ranks 1–2, Black on ranks 7–8.']
+        },
+        mode: 'click-square',
+        pieces: { e1: 'wK', h1: 'wR', e8: 'bK', a8: 'bR' },
+        targetSquares: ['h1'],
+        challengeText: { vi: 'Chạm vào ô góc dưới bên phải (h1) — ô sáng chuẩn để đặt bàn cờ.', en: 'Tap the bottom-right corner square (h1) to confirm proper setup.' },
+        hintText: { vi: 'Tìm cột h bên phải cùng, hàng 1 ở dưới cùng.', en: 'Look at the rightmost file (h) and bottom rank (1).' },
+        demo: [
+          { from: 'h1', to: 'h4', cap: { vi: 'Cột h luôn bắt đầu bằng ô sáng h1.', en: 'File h always starts with the light square h1.' } },
+          { from: 'a8', to: 'a5', cap: { vi: 'Phía đối diện (ô a8) cũng là ô sáng.', en: 'The opposite corner (a8) is also light.' } }
+        ]
+      },
+      {
+        id: 'l2',
+        short: { vi: 'Tọa độ', en: 'Coordinates' },
+        title: { vi: 'Tọa độ & Khu vực trung tâm', en: 'Coordinates & The Center' },
+        body: {
+          vi: '<p>Bốn ô <strong>d4, e4, d5, e5</strong> tạo nên trung tâm bàn cờ. Kiểm soát được khu vực này giúp quân cờ của bạn cơ động hơn hẳn.</p>',
+          en: '<p>The four squares <strong>d4, e4, d5, and e5</strong> form the center. Controlling them gives your pieces maximum mobility.</p>'
+        },
+        points: {
+          vi: ['Đọc tên cột trước, số hàng sau (ví dụ: e4).', 'Các ký hiệu quốc tế: N (Mã), B (Tượng), R (Xe), Q (Hậu), K (Vua).'],
+          en: ['Read the file letter first, then rank number (e.g., e4).', 'Algebraic symbols: N (Knight), B (Bishop), R (Rook), Q (Queen), K (King).']
+        },
+        mode: 'click-square',
+        pieces: { e1: 'wK', e8: 'bK' },
+        targetSquares: ['e4'],
+        challengeText: { vi: 'Chạm vào ô trung tâm e4.', en: 'Tap the central square e4.' },
+        hintText: { vi: 'Gióng từ cột e lên hàng 4.', en: 'Follow file e up to rank 4.' },
+        demo: [
+          { from: 'e1', to: 'e2', cap: { vi: 'Từ e1 lên e2 là 1 ô trên cột e.', en: 'Moving from e1 to e2 goes up one square on file e.' } }
+        ]
+      },
+      {
+        id: 'l3',
+        short: { vi: 'Quân Tốt', en: 'Pawn' },
+        title: { vi: 'Quân Tốt — Kẻ mở đường', en: 'The Pawn — Soul of Chess' },
+        body: {
+          vi: '<p>Tốt chỉ có <strong>1 điểm</strong> nhưng định hình toàn bộ cấu trúc thế trận. Tốt đi thẳng nhưng ăn chéo.</p>',
+          en: '<p>Worth <strong>1 point</strong>, pawns shape the entire position. They move straight forward but capture diagonally.</p>'
+        },
+        points: {
+          vi: ['Không bao giờ được đi lùi.', 'Nước đầu tiên từ hàng 2 được phép đi 2 ô.', 'Ăn chéo 1 ô về phía trước.'],
+          en: ['Pawns can never move backward.', 'From their starting rank they may advance 2 squares.', 'Capture diagonally forward 1 square.']
+        },
+        mode: 'move',
+        pieces: { e2: 'wP', d4: 'bP', f4: 'bP', e1: 'wK', e8: 'bK' },
+        targetSquares: ['e4'],
+        challengeText: { vi: 'Đưa Tốt trắng ở e2 tiến thẳng 2 ô lên e4.', en: 'Advance the white pawn from e2 two squares to e4.' },
+        hintText: { vi: 'Chọn Tốt e2 rồi nhấn ô e4.', en: 'Select the e2 pawn and click e4.' },
+        demo: [
+          { from: 'e2', to: 'e4', cap: { vi: 'Tốt từ hàng 2 nhảy thẳng 2 ô lên e4.', en: 'From rank 2, the pawn advances 2 squares to e4.' } }
+        ]
+      },
+      {
+        id: 'l4',
+        short: { vi: 'Quân Xe', en: 'Rook' },
+        title: { vi: 'Quân Xe — Sức mạnh trực diện', en: 'The Rook — Straight Power' },
+        body: {
+          vi: '<p>Quân Xe (<strong>5 điểm</strong>) di chuyển ngang hoặc dọc không giới hạn số ô, nhưng không nhảy qua đầu quân khác.</p>',
+          en: '<p>Worth <strong>5 points</strong>, the rook slides horizontally or vertically any number of open squares.</p>'
+        },
+        points: {
+          vi: ['Mạnh nhất khi kiểm soát cột mở (không có Tốt chắn).', 'Rất quan trọng ở giai đoạn tàn cuộc.'],
+          en: ['Strongest on open files without pawns.', 'Crucial piece in the endgame.']
+        },
+        mode: 'move',
+        pieces: { a1: 'wR', a7: 'bP', e1: 'wK', h8: 'bK' },
+        targetSquares: ['a7'],
+        challengeText: { vi: 'Dùng Xe trắng a1 đi thẳng lên bắt Tốt đen a7.', en: 'Capture the black pawn on a7 using the white rook.' },
+        hintText: { vi: 'Chọn Xe a1 rồi đi thẳng lên a7.', en: 'Click the rook on a1 and move to a7.' },
+        demo: [
+          { from: 'a1', to: 'a7', cap: { vi: 'Xe lao thẳng dọc cột a bắt gọn Tốt đen.', en: 'The rook glides up the a-file to capture the pawn.' } }
+        ]
+      },
+      {
+        id: 'l5',
+        short: { vi: 'Quân Tượng', en: 'Bishop' },
+        title: { vi: 'Quân Tượng — Đường chéo', en: 'The Bishop — Diagonals' },
+        body: {
+          vi: '<p>Quân Tượng (<strong>3 điểm</strong>) đi chéo không giới hạn số ô và trung thành suốt đời với màu ô ban đầu của nó.</p>',
+          en: '<p>Worth <strong>3 points</strong>, each bishop moves diagonally and stays on its starting square color forever.</p>'
+        },
+        points: {
+          vi: ['Mỗi bên có 1 Tượng ô sáng và 1 Tượng ô tối.', 'Hai Tượng đi cặp gọi là cặp Tượng, rất lợi hại ở bàn cờ mở.'],
+          en: ['Each side starts with a light-squared and dark-squared bishop.', 'The bishop pair excels in open positions.']
+        },
+        mode: 'move',
+        pieces: { c1: 'wB', g5: 'bP', e1: 'wK', h8: 'bK' },
+        targetSquares: ['g5'],
+        challengeText: { vi: 'Dùng Tượng trắng c1 chéo lên bắt Tốt đen g5.', en: 'Move the bishop from c1 to capture the pawn on g5.' },
+        hintText: { vi: 'Đi theo đường chéo c1-d2-e3-f4-g5.', en: 'Follow the diagonal c1-d2-e3-f4-g5.' },
+        demo: [
+          { from: 'c1', to: 'g5', cap: { vi: 'Tượng ô tối kiểm soát toàn bộ đường chéo c1–h6.', en: 'The dark-squared bishop sweeps across the diagonal.' } }
+        ]
+      },
+      {
+        id: 'l6',
+        short: { vi: 'Quân Hậu', en: 'Queen' },
+        title: { vi: 'Quân Hậu — Toàn năng', en: 'The Queen — Most Powerful' },
+        body: {
+          vi: '<p>Hậu (<strong>9 điểm</strong>) là sự kết hợp giữa <strong>Xe và Tượng</strong>: đi ngang, dọc và chéo không giới hạn.</p>',
+          en: '<p>Worth <strong>9 points</strong>, the queen combines the power of both <strong>Rook and Bishop</strong>.</p>'
+        },
+        points: {
+          vi: ['Không nên đưa Hậu ra quá sớm để tránh bị quân nhẹ tấn công.', 'Hậu tỏa sáng nhất khi phối hợp tấn công Vua đối phương.'],
+          en: ['Avoid bringing the queen out too early.', 'She shines when coordinating attacks against the enemy king.']
+        },
+        mode: 'move',
+        pieces: { d1: 'wQ', h5: 'bP', e1: 'wK', e8: 'bK' },
+        targetSquares: ['h5'],
+        challengeText: { vi: 'Đưa Hậu trắng d1 chéo lên bắt Tốt đen h5.', en: 'Capture the pawn on h5 with the white queen.' },
+        hintText: { vi: 'Chọn Hậu d1 và nhấn h5.', en: 'Select d1 and click h5.' },
+        demo: [
+          { from: 'd1', to: 'h5', cap: { vi: 'Hậu di chuyển mượt mà theo đường chéo d1–h5.', en: 'The queen slides effortlessly along d1–h5.' } }
+        ]
+      },
+      {
+        id: 'l7',
+        short: { vi: 'Quân Mã', en: 'Knight' },
+        title: { vi: 'Quân Mã — Bước nhảy chữ L', en: 'The Knight — The L-Jump' },
+        body: {
+          vi: '<p>Quân Mã (<strong>3 điểm</strong>) đi theo hình <strong>chữ L</strong> (2 ô thẳng + 1 ô rẽ ngang) và là quân duy nhất <strong>nhảy qua đầu</strong> quân khác.</p>',
+          en: '<p>Worth <strong>3 points</strong>, the knight moves in an <strong>L-shape</strong> and is the only piece that can <strong>jump over</strong> others.</p>'
+        },
+        points: {
+          vi: ['Mỗi bước nhảy Mã luôn đổi màu ô.', 'Rất mạnh ở trung tâm và trong các thế cờ kín.'],
+          en: ['Every move switches the square color.', 'Excels in the center and in closed positions.']
+        },
+        mode: 'move',
+        pieces: { b1: 'wN', a2: 'wP', b2: 'wP', c2: 'wP', c3: 'bP', e1: 'wK', h8: 'bK' },
+        targetSquares: ['c3'],
+        challengeText: { vi: 'Nhảy Mã trắng qua hàng Tốt để bắt Tốt đen c3.', en: 'Jump the knight over your pawns to capture on c3.' },
+        hintText: { vi: 'Chọn Mã b1 rồi nhấn c3.', en: 'Select the knight on b1 and click c3.' },
+        demo: [
+          { from: 'b1', to: 'c3', cap: { vi: 'Mã nhảy vượt qua hàng Tốt mà không bị cản.', en: 'The knight hops right over the pawns.' } }
+        ]
+      },
+      {
+        id: 'l8',
+        short: { vi: 'Chiếu hết', en: 'King & Mate' },
+        title: { vi: 'Quân Vua, Chiếu & Chiếu hết', en: 'King, Check & Checkmate' },
+        body: {
+          vi: '<p>Vua chỉ đi 1 ô mỗi hướng. Khi Vua bị tấn công gọi là <strong>Chiếu</strong>. Nếu không thể chạy, che hay ăn quân chiếu thì gọi là <strong>Chiếu hết</strong>.</p>',
+          en: '<p>The king moves 1 square any direction. Being attacked is <strong>Check</strong>. When there is no escape, it is <strong>Checkmate</strong>.</p>'
+        },
+        points: {
+          vi: ['Hòa do hết nước (Stalemate): không bị chiếu nhưng hết nước hợp lệ.', 'Trên bàn cờ này là thế Chiếu hết hành lang kinh điển.'],
+          en: ['Stalemate is a draw when you have no legal moves and are not in check.', 'This position demonstrates a classic back-rank checkmate.']
+        },
+        mode: 'checkmate',
+        pieces: { g8: 'bK', f7: 'bP', g7: 'bP', h7: 'bP', a1: 'wR', e1: 'wK' },
+        targetSquares: ['a8'],
+        challengeText: { vi: 'Dùng Xe trắng a1 chiếu hết Vua đen ở hàng 8.', en: 'Deliver a back-rank checkmate with the white rook.' },
+        hintText: { vi: 'Đưa Xe trắng từ a1 thẳng lên a8.', en: 'Move the rook from a1 to a8.' },
+        demo: [
+          { from: 'a1', to: 'a8', cap: { vi: 'Ra8# — Vua đen bị chính 3 quân Tốt của mình khóa chặt!', en: 'Ra8# — Black’s own pawns trap the king!' } }
+        ]
+      },
+      {
+        id: 'l9',
+        short: { vi: 'Luật đặc biệt', en: 'Special Rules' },
+        title: { vi: 'Nhập thành, Qua đường & Phong cấp', en: 'Castling, En Passant & Promotion' },
+        body: {
+          vi: '<p>3 luật đặc biệt quan trọng nhất: <strong>Nhập thành</strong> (giấu Vua), <strong>Bắt tốt qua đường</strong> và <strong>Phong cấp</strong> khi Tốt tới hàng cuối.</p>',
+          en: '<p>Three key special rules: <strong>Castling</strong> (king safety), <strong>En Passant</strong>, and <strong>Pawn Promotion</strong> on the last rank.</p>'
+        },
+        points: {
+          vi: ['Nhập thành cánh vua: kéo Vua e1 sang g1, Xe h1 tự nhảy sang f1.', 'Không được nhập thành khi Vua đang bị chiếu.'],
+          en: ['Kingside castling: move the king e1 to g1; the rook hops to f1.', 'You cannot castle while in check.']
+        },
+        mode: 'move',
+        pieces: { e1: 'wK', h1: 'wR', e8: 'bK' },
+        castling: { wK: true, wQ: false, bK: false, bQ: false },
+        targetSquares: ['g1'],
+        challengeText: { vi: 'Thực hiện Nhập thành cánh vua: kéo Vua từ e1 sang g1.', en: 'Castle kingside by moving the king from e1 to g1.' },
+        hintText: { vi: 'Chạm vào Vua e1 rồi nhấn ô g1.', en: 'Click the king on e1 and then g1.' },
+        demo: [
+          { from: 'e1', to: 'g1', cap: { vi: 'Vua và Xe đổi chỗ an toàn chỉ trong 1 lượt.', en: 'King and rook tuck away safely in a single turn.' } }
+        ]
+      },
+      {
+        id: 'l10',
+        short: { vi: 'Khai cuộc', en: 'Openings' },
+        title: { vi: '3 Nguyên tắc vàng khai cuộc', en: '3 Golden Opening Principles' },
+        body: {
+          vi: '<p>Trong 10 nước đầu, hãy tập trung vào: <strong>1. Chiếm trung tâm</strong>, <strong>2. Phát triển Mã/Tượng</strong> và <strong>3. Sớm nhập thành</strong>.</p>',
+          en: '<p>In the first 10 moves focus on: <strong>1. Control the center</strong>, <strong>2. Develop Knights & Bishops</strong>, and <strong>3. Castle early</strong>.</p>'
+        },
+        points: {
+          vi: ['Bắt đầu bằng 1.e4 hoặc 1.d4 là lựa chọn chuẩn mực.', 'Tránh đi cùng một quân quá nhiều lần ở khai cuộc.'],
+          en: ['Opening with 1.e4 or 1.d4 claims the center immediately.', 'Avoid moving the same piece repeatedly early on.']
+        },
+        mode: 'move',
+        pieces: createInitialBoard(),
+        castling: { wK: true, wQ: true, bK: true, bQ: true },
+        targetSquares: ['e4', 'd4'],
+        challengeText: { vi: 'Mở màn ván cờ đúng chuẩn: tiến Tốt trắng lên e4 hoặc d4.', en: 'Start like a master: push a pawn to e4 or d4.' },
+        hintText: { vi: 'Chọn Tốt e2 lên e4.', en: 'Click e2 and move to e4.' },
+        demo: [
+          { from: 'e2', to: 'e4', cap: { vi: '1.e4 kiểm soát trung tâm và mở đường cho Tượng, Hậu.', en: '1.e4 claims the center and opens lines for bishop and queen.' } },
+          { from: 'e7', to: 'e5', cap: { vi: 'Đen đáp trả đối xứng để tranh chấp trung tâm.', en: 'Black responds symmetrically to fight for the center.' } }
+        ]
+      }
+    ];
+
+    const PIECE_VALUES = [
+      { key: 'wP', score: '1', name: { vi: 'Quân Tốt', en: 'Pawn' }, desc: { vi: 'Đông đảo nhất, có thể phong Hậu.', en: 'Most numerous; can promote.' } },
+      { key: 'wN', score: '3', name: { vi: 'Quân Mã', en: 'Knight' }, desc: { vi: 'Đi chữ L, nhảy qua đầu quân.', en: 'L-shape mover; jumps pieces.' } },
+      { key: 'wB', score: '3', name: { vi: 'Quân Tượng', en: 'Bishop' }, desc: { vi: 'Đi chéo trên một màu ô.', en: 'Slides along diagonals.' } },
+      { key: 'wR', score: '5', name: { vi: 'Quân Xe', en: 'Rook' }, desc: { vi: 'Đi ngang dọc không giới hạn.', en: 'Moves along ranks and files.' } },
+      { key: 'wQ', score: '9', name: { vi: 'Quân Hậu', en: 'Queen' }, desc: { vi: 'Kết hợp sức mạnh Xe & Tượng.', en: 'Combines rook and bishop.' } },
+      { key: 'wK', score: '∞', name: { vi: 'Quân Vua', en: 'King' }, desc: { vi: 'Mất Vua là thua cuộc.', en: 'Game ends if checkmated.' } }
+    ];
+
+    const TERMS = [
+      { en: 'Fork', vi: 'Chĩa đôi', desc: { vi: 'Dùng 1 quân tấn công cùng lúc 2 quân giá trị.', en: 'One piece attacking two valuable targets simultaneously.' } },
+      { en: 'Pin', vi: 'Ghim quân', desc: { vi: 'Khóa một quân vì phía sau nó là Vua hoặc Hậu.', en: 'Restricting a piece because moving it exposes a more valuable one.' } },
+      { en: 'Skewer', vi: 'Xiên quân', desc: { vi: 'Tấn công quân mạnh để khi nó né thì bắt quân phía sau.', en: 'Attacking a valuable piece to win a lesser one behind it.' } },
+      { en: 'Castling', vi: 'Nhập thành', desc: { vi: 'Di chuyển Vua và Xe cùng lượt để bảo vệ Vua.', en: 'Simultaneous king and rook move for king safety.' } },
+      { en: 'En Passant', vi: 'Bắt tốt qua đường', desc: { vi: 'Quyền ăn Tốt đối phương vừa nhảy 2 ô lướt ngang.', en: 'Special pawn capture right after an opponent double-step.' } },
+      { en: 'Checkmate', vi: 'Chiếu hết', desc: { vi: 'Vua bị chiếu và không còn bất kỳ cách thoát nào.', en: 'King is in check with no legal escape.' } },
+      { en: 'Stalemate', vi: 'Hòa hết nước', desc: { vi: 'Không bị chiếu nhưng không còn nước đi hợp lệ.', en: 'Draw when a player has no legal moves and is not in check.' } }
+    ];
+
+    const BADGES = [
+      { id: 'first', name: { vi: 'Bước đầu tiên', en: 'First Step' }, desc: { vi: 'Hoàn thành bài học đầu tiên', en: 'Complete 1 lesson' } },
+      { id: 'half', name: { vi: 'Nửa chặng đường', en: 'Halfway There' }, desc: { vi: 'Hoàn thành 5 bài học', en: 'Complete 5 lessons' } },
+      { id: 'grad', name: { vi: 'Tốt nghiệp A-Z', en: 'A-Z Graduate' }, desc: { vi: 'Hoàn thành đủ 10 bài học', en: 'Complete all 10 lessons' } },
+      { id: 'botwin', name: { vi: 'Thắng Bot', en: 'Bot Victor' }, desc: { vi: 'Chiến thắng Bot ở bất kỳ cấp độ nào', en: 'Defeat the Bot' } }
+    ];
+
+    /* =========================================================
+       5. STATE, PERSISTENCE & GAMIFICATION
+       ========================================================= */
+    const STORE_KEY = 'kydao_v2_store';
+    let lang = 'vi';
+    let theme = 'paper';
+    let completedLessons = new Set();
+    let xp = 0;
+    let streak = 1;
+    let botWins = 0;
+
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      if (s.lang) lang = s.lang;
+      if (s.theme) theme = s.theme;
+      if (Array.isArray(s.completed)) completedLessons = new Set(s.completed);
+      if (typeof s.xp === 'number') xp = s.xp;
+      if (typeof s.streak === 'number') streak = s.streak;
+      if (typeof s.botWins === 'number') botWins = s.botWins;
+    } catch (e) {}
+
+    function persist() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          lang, theme, completed: [...completedLessons], xp, streak, botWins
+        }));
+      } catch (e) {}
+    }
+
+    function updateStatsUI() {
+      document.getElementById('hdr-xp').textContent = `${xp} XP`;
+      document.getElementById('hdr-streak').textContent = `${streak}d`;
+    }
+
+    function addXP(amount) {
+      xp += amount;
+      persist();
+      updateStatsUI();
+    }
+
+    /* Confetti burst */
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#B84A39', '#466950', '#D4A359', '#6B8CAE'];
+      const parts = Array.from({ length: 70 }, () => ({
+        x: canvas.width / 2, y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -11 - 4,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 90
+      }));
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of parts) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life--;
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.life / 90);
+          ctx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+        }
+        ctx.globalAlpha = 1;
+        if (alive) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    /* Subtle SFX via Web Audio API */
+    let sfxCtx = null;
+    function getSfxCtx() {
+      if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (sfxCtx.state === 'suspended') sfxCtx.resume();
+      return sfxCtx;
+    }
+
+    function playMoveSound() {
+      try {
+        const ctx = getSfxCtx();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(240, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.06);
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.08);
+      } catch (e) {}
+    }
+
+    function playChimeSound() {
+      try {
+        const ctx = getSfxCtx();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = freq;
+          g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.07, ctx.currentTime + i * 0.08 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.35);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       6. AMBIENT LO-FI MUSIC PLAYER (Web Audio Synth)
+       ========================================================= */
+    const TRACKS = [
+      { name: 'Rainy Study', chords: [[220,261.6,329.6],[196,246.9,293.7],[174.6,220,261.6],[164.8,207.7,246.9]] },
+      { name: 'Warm Vinyl', chords: [[261.6,329.6,392.0],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]] },
+      { name: 'Midnight Library', chords: [[196,233.1,293.7],[174.6,207.7,261.6],[155.6,196,233.1],[146.8,174.6,220]] }
+    ];
+    let musicPlaying = false, musicTimer = null, chordIdx = 0, trackIdx = 0, musicMaster = null;
+
+    function playAmbientChord() {
+      if (!musicPlaying) return;
+      const ctx = getSfxCtx();
+      if (!musicMaster) {
+        musicMaster = ctx.createGain();
+        musicMaster.gain.value = (document.getElementById('vol-slider').value / 100) * 0.14;
+        musicMaster.connect(ctx.destination);
+      }
+      const chord = TRACKS[trackIdx].chords[chordIdx % TRACKS[trackIdx].chords.length];
+      chordIdx++;
+      chord.forEach(freq => {
+        const osc = ctx.createOscillator(), filter = ctx.createBiquadFilter(), g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        filter.type = 'lowpass';
+        filter.frequency.value = 650;
+        g.gain.setValueAtTime(0.001, ctx.currentTime);
+        g.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 0.9);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3.6);
+        osc.connect(filter); filter.connect(g); g.connect(musicMaster);
+        osc.start(); osc.stop(ctx.currentTime + 3.8);
+      });
+    }
+
+    function toggleMusic() {
+      musicPlaying = !musicPlaying;
+      const icon = document.getElementById('music-icon');
+      const status = document.getElementById('music-status');
+      if (musicPlaying) {
+        icon.innerHTML = `<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>`;
+        status.textContent = UI_TEXT[lang].musicPlaying;
+        playAmbientChord();
+        musicTimer = setInterval(playAmbientChord, 3400);
+      } else {
+        icon.innerHTML = `<polygon points="6 4 20 12 6 20 6 4"></polygon>`;
+        status.textContent = UI_TEXT[lang].musicPaused;
+        clearInterval(musicTimer);
+      }
+    }
+
+    function changeTrack(idx) {
+      trackIdx = parseInt(idx, 10);
+      document.getElementById('music-track-name').textContent = TRACKS[trackIdx].name;
+      chordIdx = 0;
+      if (musicPlaying) { clearInterval(musicTimer); playAmbientChord(); musicTimer = setInterval(playAmbientChord, 3400); }
+    }
+
+    function setMusicVolume(val) {
+      if (musicMaster) musicMaster.gain.value = (val / 100) * 0.14;
+    }
+
+    /* =========================================================
+       7. SPEECH SYNTHESIS (Read-Aloud Audio)
+       ========================================================= */
+    function stopReadAloud() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('btn-audio').classList.remove('playing');
+      document.querySelector('#btn-audio span').textContent = UI_TEXT[lang].btnAudio;
+    }
+
+    function toggleReadAloud() {
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.speaking) { stopReadAloud(); return; }
+      const lesson = LESSONS[currentLessonIdx];
+      const temp = document.createElement('div');
+      temp.innerHTML = lesson.body[lang];
+      const text = `${lesson.title[lang]}. ${temp.textContent} ${lesson.points[lang].join('. ')}`;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang === 'vi' ? 'vi-VN' : 'en-US';
+      u.rate = 0.96;
+      u.onend = stopReadAloud;
+      document.getElementById('btn-audio').classList.add('playing');
+      document.querySelector('#btn-audio span').textContent = UI_TEXT[lang].btnAudioStop;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* =========================================================
+       8. THEME & LANGUAGE SWITCHING
+       ========================================================= */
+    function setTheme(t) {
+      theme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelectorAll('.theme-swatch').forEach(b => b.classList.toggle('active', b.dataset.themeOpt === t));
+      persist();
+    }
+
+    function applyLanguage() {
+      const dict = UI_TEXT[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.getElementById('music-status').textContent = musicPlaying ? dict.musicPlaying : dict.musicPaused;
+      renderGlossary();
+      loadLesson(currentLessonIdx);
+      updateBotUI();
+      updateSandboxUI();
+    }
+
+    function setLanguage(l) {
+      stopReadAloud();
+      lang = l;
+      persist();
+      applyLanguage();
+    }
+
+    function switchView(name) {
+      stopReadAloud();
+      stopDemo();
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      document.getElementById('view-' + name).classList.add('active');
+      if (name === 'learn') renderLearnBoard();
+      if (name === 'bot') renderBotBoard();
+      if (name === 'sandbox') renderSandboxBoard();
+    }
+
+    /* =========================================================
+       9. BOARD RENDERER
+       ========================================================= */
+    function renderBoardTo(el, state, opts = {}) {
+      el.innerHTML = '';
+      const targets = new Set(opts.targetSquares || []);
+      const checkPos = opts.checkColor ? findKing(state.board, opts.checkColor) : null;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const sqName = rcToSq(r, c);
+          const sq = document.createElement('div');
+          sq.className = 'square ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+          if (state.lastMove && ((state.lastMove.fromR === r && state.lastMove.fromC === c) || (state.lastMove.toR === r && state.lastMove.toC === c))) sq.classList.add('last-move');
+          if (state.selected && state.selected[0] === r && state.selected[1] === c) sq.classList.add('selected');
+          if (checkPos && checkPos[0] === r && checkPos[1] === c) sq.classList.add('in-check');
+          if (c === 0) sq.innerHTML += `<span class="coord-rank">${8 - r}</span>`;
+          if (r === 7) sq.innerHTML += `<span class="coord-file">${FILES[c]}</span>`;
+          if (targets.has(sqName) && !state.solved) sq.innerHTML += `<div class="target-marker"></div>`;
+          const piece = state.board[r][c];
+          if (piece) sq.innerHTML += `<div class="piece">${PIECE_SVGS[piece]}</div>`;
+          const mv = state.legalMoves.find(m => m.toR === r && m.toC === c);
+          if (mv) sq.innerHTML += `<div class="${(piece || mv.enPassant) ? 'move-ring' : 'move-dot'}"></div>`;
+          sq.onclick = () => opts.onClick(r, c, sqName);
+          el.appendChild(sq);
+        }
+      }
+    }
+
+    /* =========================================================
+       10. LEARN MODE + ANIMATED DEMO
+       ========================================================= */
+    let currentLessonIdx = 0;
+    let demoTimers = [];
+    let learnState = { board: emptyBoard(), selected: null, legalMoves: [], lastMove: null, solved: false, castling: {} };
+
+    function stopDemo() {
+      demoTimers.forEach(t => clearTimeout(t));
+      demoTimers = [];
+      document.getElementById('demo-caption').classList.remove('show');
+      document.getElementById('btn-demo').classList.remove('playing');
+    }
+
+    function playLessonDemo() {
+      stopDemo();
+      loadLesson(currentLessonIdx);
+      const lesson = LESSONS[currentLessonIdx];
+      if (!lesson.demo || !lesson.demo.length) return;
+      document.getElementById('btn-demo').classList.add('playing');
+      const capEl = document.getElementById('demo-caption');
+      let delay = 250;
+      lesson.demo.forEach((step) => {
+        demoTimers.push(setTimeout(() => {
+          const [fr, fc] = sqToRC(step.from), [tr, tc] = sqToRC(step.to);
+          const mv = { fromR: fr, fromC: fc, toR: tr, toC: tc };
+          if (lesson.id === 'l9' && step.from === 'e1' && step.to === 'g1') mv.castle = 'K';
+          learnState.board = applyMove(learnState.board, mv);
+          learnState.lastMove = mv;
+          playMoveSound();
+          renderLearnBoard();
+          capEl.textContent = step.cap[lang];
+          capEl.classList.add('show');
+        }, delay));
+        delay += 2200;
+      });
+      demoTimers.push(setTimeout(() => {
+        stopDemo();
+        loadLesson(currentLessonIdx);
+      }, delay));
+    }
+
+    function renderLessonStrip() {
+      const strip = document.getElementById('lesson-strip');
+      strip.innerHTML = LESSONS.map((l, i) => {
+        const done = completedLessons.has(l.id);
+        return `<button class="lesson-chip ${i === currentLessonIdx ? 'active' : ''} ${done ? 'done' : ''}" onclick="loadLesson(${i})">
+          <span class="chip-num">${String(i + 1).padStart(2, '0')}</span>
+          <span>${l.short[lang]}</span>
+          ${done ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ''}
+        </button>`;
+      }).join('');
+      const pct = Math.round((completedLessons.size / LESSONS.length) * 100);
+      document.getElementById('progress-text').textContent = `${completedLessons.size}/${LESSONS.length}`;
+      document.getElementById('progress-fill').style.width = pct + '%';
+    }
+
+    function loadLesson(idx) {
+      stopReadAloud();
+      currentLessonIdx = idx;
+      const l = LESSONS[idx];
+      learnState = {
+        board: Array.isArray(l.pieces) ? cloneBoard(l.pieces) : boardFromMap(l.pieces),
+        selected: null, legalMoves: [], lastMove: null,
+        solved: completedLessons.has(l.id),
+        castling: l.castling ? { ...l.castling } : {}
+      };
+      document.getElementById('lesson-kicker').textContent = `${lang === 'vi' ? 'BÀI' : 'LESSON'} ${String(idx + 1).padStart(2, '0')} / ${LESSONS.length}`;
+      document.getElementById('lesson-title').textContent = l.title[lang];
+      document.getElementById('lesson-body').innerHTML = l.body[lang];
+      document.getElementById('lesson-points').innerHTML = l.points[lang].map((p, i) => `<li><span class="point-bullet">0${i + 1}</span><span>${p}</span></li>`).join('');
+      document.getElementById('challenge-text').textContent = l.challengeText[lang];
+      document.getElementById('hint-box').textContent = l.hintText[lang];
+      document.getElementById('hint-box').classList.remove('visible');
+      document.getElementById('learn-last-move').textContent = '—';
+      document.getElementById('learn-status-note').textContent = '';
+
+      const box = document.getElementById('challenge-box');
+      box.classList.toggle('success', learnState.solved);
+      document.getElementById('challenge-label').textContent = learnState.solved ? UI_TEXT[lang].challengeDone : UI_TEXT[lang].challengeLabel;
+      document.getElementById('next-lesson-btn').textContent = idx === LESSONS.length - 1 ? UI_TEXT[lang].btnToBot : UI_TEXT[lang].btnNext;
+
+      renderLessonStrip();
+      renderLearnBoard();
+    }
+
+    function resetCurrentLesson() { stopDemo(); loadLesson(currentLessonIdx); }
+    function toggleHint() { document.getElementById('hint-box').classList.toggle('visible'); }
+    function goNextLesson() {
+      if (currentLessonIdx < LESSONS.length - 1) loadLesson(currentLessonIdx + 1);
+      else switchView('bot');
+    }
+
+    function markSolved() {
+      const l = LESSONS[currentLessonIdx];
+      const firstTime = !completedLessons.has(l.id);
+      learnState.solved = true;
+      completedLessons.add(l.id);
+      if (firstTime) addXP(50);
+      persist();
+      document.getElementById('challenge-box').classList.add('success');
+      document.getElementById('challenge-label').textContent = UI_TEXT[lang].challengeDone;
+      playChimeSound();
+      fireConfetti();
+      renderLessonStrip();
+    }
+
+    function renderLearnBoard() {
+      renderBoardTo(document.getElementById('learn-board'), learnState, {
+        targetSquares: LESSONS[currentLessonIdx].targetSquares,
+        onClick: handleLearnClick
+      });
+    }
+
+    function handleLearnClick(r, c, sqName) {
+      const l = LESSONS[currentLessonIdx];
+      if (l.mode === 'click-square') {
+        if (l.targetSquares.includes(sqName)) {
+          learnState.lastMove = { fromR: r, fromC: c, toR: r, toC: c };
+          document.getElementById('learn-last-move').textContent = sqName;
+          markSolved();
+        }
+        renderLearnBoard();
+        return;
+      }
+      const mv = learnState.legalMoves.find(m => m.toR === r && m.toC === c);
+      if (mv) {
+        const after = applyMove(learnState.board, mv);
+        document.getElementById('learn-last-move').textContent = toAlgebraic(learnState.board, after, mv);
+        learnState.board = after;
+        learnState.lastMove = mv;
+        learnState.selected = null;
+        learnState.legalMoves = [];
+        playMoveSound();
+        const dest = rcToSq(mv.toR, mv.toC);
+        if (l.mode === 'checkmate') {
+          if (isInCheck(after, 'b') && getAllLegalMoves(after, 'b', {}).length === 0) markSolved();
+        } else if (l.targetSquares && l.targetSquares.includes(dest)) {
+          markSolved();
+        }
+        renderLearnBoard();
+        return;
+      }
+      const p = learnState.board[r][c];
+      if (p && p[0] === 'w') {
+        learnState.selected = [r, c];
+        learnState.legalMoves = getLegalMoves(learnState.board, r, c, { castling: learnState.castling }, true);
+      } else {
+        learnState.selected = null; learnState.legalMoves = [];
+      }
+      renderLearnBoard();
+    }
+
+    /* =========================================================
+       11. BOT MATCH MODE
+       ========================================================= */
+    let botDiff = 1;
+    let botState = null;
+
+    function createFreshGameState() {
+      return {
+        board: createInitialBoard(),
+        turn: 'w', selected: null, legalMoves: [], lastMove: null,
+        castling: { wK: true, wQ: true, bK: true, bQ: true },
+        enPassant: null, history: [], snapshots: []
+      };
+    }
+
+    function setBotDifficulty(d) {
+      botDiff = d;
+      document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.diff, 10) === d));
+      resetBot();
+    }
+
+    function resetBot() {
+      botState = createFreshGameState();
+      document.getElementById('bot-last-move').textContent = '—';
+      updateBotUI();
+    }
+
+    function undoBot() {
+      if (botState.snapshots.length === 0) return;
+      // Undo both bot move and player move if possible
+      const prev = botState.snapshots.length >= 2 && botState.turn === 'w'
+        ? (botState.snapshots.pop(), botState.snapshots.pop())
+        : botState.snapshots.pop();
+      Object.assign(botState, prev, { selected: null, legalMoves: [] });
+      document.getElementById('bot-last-move').textContent = botState.history.slice(-1)[0] || '—';
+      updateBotUI();
+    }
+
+    function commitMove(state, mv) {
+      state.snapshots.push({
+        board: cloneBoard(state.board), turn: state.turn,
+        castling: { ...state.castling }, enPassant: state.enPassant,
+        lastMove: state.lastMove, history: state.history.slice()
+      });
+      const before = state.board, piece = before[mv.fromR][mv.fromC];
+      const after = applyMove(before, mv);
+      const san = toAlgebraic(before, after, mv);
+      if (piece === 'wK') { state.castling.wK = false; state.castling.wQ = false; }
+      if (piece === 'bK') { state.castling.bK = false; state.castling.bQ = false; }
+      if (mv.fromR === 7 && mv.fromC === 0) state.castling.wQ = false;
+      if (mv.fromR === 7 && mv.fromC === 7) state.castling.wK = false;
+      if (mv.fromR === 0 && mv.fromC === 0) state.castling.bQ = false;
+      if (mv.fromR === 0 && mv.fromC === 7) state.castling.bK = false;
+      state.enPassant = mv.doublePawn ? rcToSq((mv.fromR + mv.toR) / 2, mv.fromC) : null;
+      state.board = after;
+      state.lastMove = mv;
+      state.selected = null;
+      state.legalMoves = [];
+      state.turn = state.turn === 'w' ? 'b' : 'w';
+      state.history.push(san);
+      playMoveSound();
+      return san;
+    }
+
+    function handleBotClick(r, c) {
+      if (botState.turn !== 'w') return;
+      const mv = botState.legalMoves.find(m => m.toR === r && m.toC === c);
+      if (mv) {
+        const san = commitMove(botState, mv);
+        document.getElementById('bot-last-move').textContent = san;
+        updateBotUI();
+        // Trigger Bot reply if game continues
+        const bMoves = getAllLegalMoves(botState.board, 'b', { castling: botState.castling, enPassant: botState.enPassant });
+        if (bMoves.length > 0) {
+          document.getElementById('bot-think-status').textContent = UI_TEXT[lang].botThinking;
+          setTimeout(() => {
+            const reply = chooseBotMove(botState, botDiff);
+            if (reply) {
+              const rSan = commitMove(botState, reply);
+              document.getElementById('bot-last-move').textContent = rSan;
+            }
+            document.getElementById('bot-think-status').textContent = '';
+            updateBotUI();
+          }, 380);
+        } else if (isInCheck(botState.board, 'b')) {
+          botWins++; addXP(100); playChimeSound(); fireConfetti();
+        }
+        return;
+      }
+      const p = botState.board[r][c];
+      if (p && p[0] === 'w') {
+        botState.selected = [r, c];
+        botState.legalMoves = getLegalMoves(botState.board, r, c, { castling: botState.castling, enPassant: botState.enPassant }, true);
+      } else {
+        botState.selected = null; botState.legalMoves = [];
+      }
+      renderBotBoard();
+    }
+
+    function renderHistoryTable(tbodyId, history) {
+      const tb = document.getElementById(tbodyId);
+      if (!history.length) {
+        tb.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--ink-muted);padding:1rem;">${UI_TEXT[lang].noMoves}</td></tr>`;
+        return;
+      }
+      let html = '';
+      for (let i = 0; i < history.length; i += 2) {
+        html += `<tr><td style="color:var(--ink-muted);">${i / 2 + 1}.</td><td>${history[i] || ''}</td><td>${history[i + 1] || ''}</td></tr>`;
+      }
+      tb.innerHTML = html;
+    }
+
+    function updateStatusBanner(elId, state) {
+      const banner = document.getElementById(elId);
+      banner.className = 'status-banner';
+      const inChk = isInCheck(state.board, state.turn);
+      const any = getAllLegalMoves(state.board, state.turn, { castling: state.castling, enPassant: state.enPassant }).length > 0;
+      if (inChk && !any) {
+        banner.textContent = state.turn === 'w' ? UI_TEXT[lang].mateWinB : UI_TEXT[lang].mateWinW;
+        banner.classList.add('show', 'mate');
+      } else if (!inChk && !any) {
+        banner.textContent = UI_TEXT[lang].stalemateMsg;
+        banner.classList.add('show', 'mate');
+      } else if (inChk) {
+        banner.textContent = UI_TEXT[lang].checkMsg;
+        banner.classList.add('show', 'check');
+      }
+    }
+
+    function updateBotUI() {
+      document.getElementById('bot-turn-dot').className = 'turn-dot ' + botState.turn;
+      document.getElementById('bot-turn-text').textContent = botState.turn === 'w' ? UI_TEXT[lang].turnWhite : UI_TEXT[lang].turnBlack;
+      updateStatusBanner('bot-banner', botState);
+      renderHistoryTable('bot-history-body', botState.history);
+      renderBotBoard();
+    }
+
+    function renderBotBoard() {
+      renderBoardTo(document.getElementById('bot-board'), botState, {
+        checkColor: isInCheck(botState.board, botState.turn) ? botState.turn : null,
+        onClick: handleBotClick
+      });
+    }
+
+    /* =========================================================
+       12. FREE PLAY (2-PLAYER)
+       ========================================================= */
+    let sandboxState = createFreshGameState();
+
+    function resetSandbox() {
+      sandboxState = createFreshGameState();
+      document.getElementById('sandbox-last-move').textContent = '—';
+      updateSandboxUI();
+    }
+
+    function undoSandbox() {
+      if (!sandboxState.snapshots.length) return;
+      const prev = sandboxState.snapshots.pop();
+      Object.assign(sandboxState, prev, { selected: null, legalMoves: [] });
+      document.getElementById('sandbox-last-move').textContent = sandboxState.history.slice(-1)[0] || '—';
+      updateSandboxUI();
+    }
+
+    function handleSandboxClick(r, c) {
+      const mv = sandboxState.legalMoves.find(m => m.toR === r && m.toC === c);
+      if (mv) {
+        document.getElementById('sandbox-last-move').textContent = commitMove(sandboxState, mv);
+        updateSandboxUI();
+        return;
+      }
+      const p = sandboxState.board[r][c];
+      if (p && p[0] === sandboxState.turn) {
+        sandboxState.selected = [r, c];
+        sandboxState.legalMoves = getLegalMoves(sandboxState.board, r, c, { castling: sandboxState.castling, enPassant: sandboxState.enPassant }, true);
+      } else {
+        sandboxState.selected = null; sandboxState.legalMoves = [];
+      }
+      renderSandboxBoard();
+    }
+
+    function updateSandboxUI() {
+      document.getElementById('sandbox-turn-dot').className = 'turn-dot ' + sandboxState.turn;
+      document.getElementById('sandbox-turn-text').textContent = sandboxState.turn === 'w' ? UI_TEXT[lang].turnWhite : UI_TEXT[lang].turnBlack;
+      updateStatusBanner('sandbox-banner', sandboxState);
+      renderHistoryTable('sandbox-history-body', sandboxState.history);
+      renderSandboxBoard();
+    }
+
+    function renderSandboxBoard() {
+      renderBoardTo(document.getElementById('sandbox-board'), sandboxState, {
+        checkColor: isInCheck(sandboxState.board, sandboxState.turn) ? sandboxState.turn : null,
+        onClick: handleSandboxClick
+      });
+    }
+
+    /* =========================================================
+       13. GLOSSARY & BADGES MODAL
+       ========================================================= */
+    function renderGlossary() {
+      document.getElementById('piece-values-grid').innerHTML = PIECE_VALUES.map(pv => `
+        <div class="value-card">
+          <div class="value-card-top">${PIECE_SVGS[pv.key]}<span class="value-score">${pv.score}</span></div>
+          <div class="value-name">${pv.name[lang]}</div>
+          <div class="value-desc">${pv.desc[lang]}</div>
+        </div>`).join('');
+
+      document.getElementById('terms-grid').innerHTML = TERMS.map(t => `
+        <div class="term-card">
+          <div class="term-en">${t.en}</div>
+          <div class="term-vi">${lang === 'vi' ? t.vi : t.en}</div>
+          <div class="term-desc">${t.desc[lang]}</div>
+        </div>`).join('');
+    }
+
+    function openBadgesModal() {
+      const unlocked = {
+        first: completedLessons.size >= 1,
+        half: completedLessons.size >= 5,
+        grad: completedLessons.size >= 10,
+        botwin: botWins >= 1
+      };
+      document.getElementById('badges-summary').textContent =
+        `${xp} XP · ${streak}d streak · ${completedLessons.size}/10 ${lang === 'vi' ? 'bài học' : 'lessons'}`;
+      document.getElementById('badges-grid').innerHTML = BADGES.map(b => `
+        <div class="badge-item ${unlocked[b.id] ? 'unlocked' : ''}">
+          <div class="badge-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3.5 2 1-4L6 10l4-.5L12 6l2 3.5 4 .5-3.5 3 1 4z"/></svg>
+          </div>
+          <div class="badge-name">${b.name[lang]}</div>
+          <div class="badge-desc">${b.desc[lang]}</div>
+        </div>`).join('');
+      document.getElementById('badges-modal').classList.add('open');
+    }
+
+    function closeBadgesModal() {
+      document.getElementById('badges-modal').classList.remove('open');
+    }
+
+    /* =========================================================
+       INIT
+       ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      botState = createFreshGameState();
+      setTheme(theme);
+      updateStatsUI();
+      applyLanguage();
+      document.getElementById('music-track-name').textContent = TRACKS[0].name;
+    });
+  </script>
+</body>
+</html>
